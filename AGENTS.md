@@ -33,3 +33,4 @@ use the editor.
 - Single-page site in src/routes/index.tsx with # anchor navigation; the client brief asked for one page.
 - All media are Lovable Assets pointers in src/assets (.asset.json); only client-supplied photos, never stock or generated images.
 - Global `border-radius: 0 !important` in styles.css: brief requires square corners everywhere.
+- Keep scroll-driven header and primary CTA visibility in useHeaderScroll; measuring the real CTA avoids viewport-dependent scroll thresholds.

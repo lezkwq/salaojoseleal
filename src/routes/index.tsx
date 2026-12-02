@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { useHeaderScroll } from "@/hooks/use-header-scroll";
 import { Menu, X, Star, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 import logo from "@/assets/logo-jose-leal.png.asset.json";
 import video from "@/assets/salao-video.mp4.asset.json";
@@ -104,7 +105,7 @@ const duvidas = [
   ["Fazem maquiagem para noivas e eventos?", "Fazem. A Gerriane cuida da maquiagem social e de noivas, e também trabalha com maquiagem permanente."],
 ];
 
-function Btn({ href, children, variant = "cacau", className = "" }: { href: string; children: React.ReactNode; variant?: "cacau" | "tinta" | "coral" | "claro"; className?: string }) {
+function Btn({ href, children, variant = "cacau", className = "", ref }: { href: string; children: React.ReactNode; variant?: "cacau" | "tinta" | "coral" | "claro"; className?: string; ref?: React.Ref<HTMLAnchorElement> }) {
   const v = {
     cacau: "bg-cacau text-claro hover:brightness-90 px-10 py-5 text-[17px]",
     tinta: "bg-tinta text-claro hover:brightness-125 px-7 py-3.5 text-[15px]",
@@ -113,7 +114,7 @@ function Btn({ href, children, variant = "cacau", className = "" }: { href: stri
   }[variant];
   const ext = href.startsWith("http");
   return (
-    <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex items-center justify-center gap-2 tracking-[0.02em] transition ${v} ${className}`}>
+    <a ref={ref} href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex items-center justify-center gap-2 tracking-[0.02em] transition ${v} ${className}`}>
       {children}
     </a>
   );
@@ -128,6 +129,7 @@ const wrap = "mx-auto max-w-[1280px] px-5 sm:px-6";
 function Index() {
   const [open, setOpen] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
+  const { heroCtaRef, scrolled, heroCtaPassed } = useHeaderScroll();
 
   return (
     <div className="bg-background text-corpo">
@@ -135,7 +137,7 @@ function Index() {
         <a href={WHATS} target="_blank" rel="noopener noreferrer">Atendimento com hora marcada em Belém. Agende pelo WhatsApp →</a>
       </div>
 
-      <header className="sticky top-0 z-40 bg-cacau">
+      <header className={`fixed inset-x-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${scrolled ? "top-0 bg-cacau" : "top-12 bg-transparent"}`}>
         <div className={`${wrap} grid h-20 grid-cols-[1fr_auto_1fr] items-center lg:flex lg:gap-10`}>
           <button className="text-claro lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menu"><Menu className="size-7" /></button>
           <a href="#inicio" className="justify-self-center lg:justify-self-auto"><img src={logo.url} alt="Casa Salão José Leal" className="h-14 w-auto" /></a>
@@ -174,7 +176,7 @@ function Index() {
               José Leal cuida do seu cabelo, Gerriane da sua maquiagem. Um casal, um salão e horário marcado só pra você.
             </p>
             <div className="rise mt-10 flex flex-col items-center justify-center gap-3 min-[600px]:flex-row min-[600px]:gap-[18px]" style={{ animationDelay: "0.62s" }}>
-              <Btn href={WHATS} className="w-full max-w-[320px] min-[600px]:w-[318px]">Agendar horário</Btn>
+              <Btn ref={heroCtaRef} href={WHATS} className="w-full max-w-[320px] min-[600px]:w-[318px]">Agendar horário</Btn>
               <Btn href="#resultados" className="w-full max-w-[320px] min-[600px]:w-[318px]">Ver resultados</Btn>
             </div>
           </div>
@@ -360,7 +362,7 @@ function Index() {
       </footer>
 
       {/* Mobile fixed CTA + floating WhatsApp */}
-      <a href={WHATS} target="_blank" rel="noopener noreferrer" className="fixed inset-x-0 bottom-0 z-30 flex h-14 items-center justify-center bg-cacau text-[16px] text-claro md:hidden">Agendar horário</a>
+      {heroCtaPassed && <a href={WHATS} target="_blank" rel="noopener noreferrer" className="fixed inset-x-0 bottom-0 z-30 flex h-14 items-center justify-center bg-cacau text-[16px] text-claro md:hidden">Agendar horário</a>}
       <a href={WHATS} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" className="fixed bottom-20 right-5 z-40 flex size-14 items-center justify-center bg-[#25D366] text-claro shadow-[0_8px_20px_rgba(0,0,0,.2)] md:bottom-6 md:right-6">
         <WhatsIcon className="size-7" />
       </a>
