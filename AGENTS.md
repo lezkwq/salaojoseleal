@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Casa Salão José Leal site
+- Single-page site in src/routes/index.tsx with # anchor navigation; the client brief asked for one page.
+- All media are Lovable Assets pointers in src/assets (.asset.json); only client-supplied photos, never stock or generated images.
+- Global `border-radius: 0 !important` in styles.css: brief requires square corners everywhere.

@@ -30,6 +30,17 @@
  */
 
 @theme inline {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-cacau: var(--cacau);
+  --color-cacau-dark: var(--cacau-dark);
+  --color-areia: var(--areia);
+  --color-areia-clara: var(--areia-clara);
+  --color-coral: var(--coral);
+  --color-claro: var(--claro);
+  --color-creme: var(--creme);
+  --color-tinta: var(--tinta);
+  --color-corpo: var(--corpo);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,9 +84,18 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0rem;
+  --cacau: oklch(0.5 0.04 50);
+  --cacau-dark: oklch(0.29 0.03 45);
+  --areia: oklch(0.84 0.04 80);
+  --areia-clara: oklch(0.94 0.02 75);
+  --coral: oklch(0.63 0.19 33);
+  --claro: oklch(0.973 0 0);
+  --creme: oklch(0.9 0.02 60);
+  --tinta: oklch(0.25 0 0);
+  --corpo: oklch(0.47 0 0);
+  --background: oklch(0.973 0 0);
+  --foreground: oklch(0.25 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -149,8 +169,17 @@
     border-color: var(--color-border);
   }
 
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  section[id], footer[id] { scroll-margin-top: 90px; }
+  * { border-radius: 0 !important; }
   body {
+    overflow-x: hidden;
+    font-family: var(--font-sans);
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
 }
+
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@utility rise { opacity: 0; animation: rise 0.7s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; } }
