@@ -164,7 +164,7 @@ function Index() {
 
       <main>
         {/* HERO */}
-        <section id="inicio" className="relative flex min-h-[85vh] items-center justify-center overflow-hidden">
+        <section id="inicio" className="relative flex min-h-[85vh] items-center justify-center overflow-hidden md:min-h-[calc(100svh-3rem)]">
           <video className="absolute inset-0 size-full object-cover object-[50%_65%]" src={video.url} poster={mechasLoiras.url} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="absolute inset-0 bg-tinta/55" />
           <div className="relative mx-auto max-w-[900px] px-5 py-24 text-center">
@@ -363,7 +363,7 @@ function Index() {
 
       {/* Mobile fixed CTA + floating WhatsApp */}
       {heroCtaPassed && <a href={WHATS} target="_blank" rel="noopener noreferrer" className="fixed inset-x-0 bottom-0 z-30 flex h-14 items-center justify-center bg-cacau text-[16px] text-claro md:hidden">Agendar horário</a>}
-      <a href={WHATS} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" className="fixed bottom-20 right-5 z-40 flex size-14 items-center justify-center bg-[#25D366] text-claro shadow-[0_8px_20px_rgba(0,0,0,.2)] md:bottom-6 md:right-6">
+      <a href={WHATS} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" className="fixed bottom-6 right-6 z-40 hidden size-14 items-center justify-center bg-[#25D366] text-claro shadow-[0_8px_20px_rgba(0,0,0,.2)] md:flex">
         <WhatsIcon className="size-7" />
       </a>
     </div>
