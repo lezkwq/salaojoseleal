@@ -2,21 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
 import { Menu, X, Star, ChevronDown, MapPin, ArrowRight } from "lucide-react";
-import logo from "@/assets/logo-jose-leal.png.asset.json";
-import video from "@/assets/salao-video.mp4.asset.json";
-import casal from "@/assets/jose-leal-gerriane.jpg.asset.json";
-import mechasLoiras from "@/assets/mechas-loiras.jpg.asset.json";
-import mechasIluminadas from "@/assets/mechas-iluminadas.jpg.asset.json";
-import ruivo from "@/assets/ruivo-cobre.jpg.asset.json";
-import noivaBuque from "@/assets/noiva-buque.jpg.asset.json";
-import noivaVeu from "@/assets/noiva-veu.jpg.asset.json";
-import noivaVestido from "@/assets/noiva-vestido.jpg.asset.json";
-import cachos from "@/assets/cachos-volume.jpg.asset.json";
-import pixie from "@/assets/corte-pixie.jpg.asset.json";
-import corteCurto from "@/assets/cliente-corte-curto.jpg.asset.json";
-import adAlisado from "@/assets/antes-depois-alisado.jpg.asset.json";
-import adCor from "@/assets/antes-depois-cor.jpg.asset.json";
-import adEscova from "@/assets/antes-depois-escova.jpg.asset.json";
+// Fotos e vídeo originais do cliente, copiados para public/images: arquivos reais no repositório.
+const logo = "/images/logo-jose-leal.png";
+const video = "/images/salao-video.mp4";
+const casal = "/images/jose-leal-gerriane.jpg";
+const mechasLoiras = "/images/mechas-loiras.jpg";
+const mechasIluminadas = "/images/mechas-iluminadas.jpg";
+const ruivo = "/images/ruivo-cobre.jpg";
+const noivaBuque = "/images/noiva-buque.jpg";
+const noivaVeu = "/images/noiva-veu.jpg";
+const noivaVestido = "/images/noiva-vestido.jpg";
+const cachos = "/images/cachos-volume.jpg";
+const pixie = "/images/corte-pixie.jpg";
+const corteCurto = "/images/cliente-corte-curto.jpg";
+const adAlisado = "/images/antes-depois-alisado.jpg";
+const adCor = "/images/antes-depois-cor.jpg";
+const adEscova = "/images/antes-depois-escova.jpg";
 
 const WHATS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria agendar um horário no salão")}`;
 const INSTA = "https://www.instagram.com/salaojoseleal/";
@@ -78,17 +79,17 @@ const depoimentos = [
 ] as const;
 
 const galeria = [
-  { src: mechasIluminadas.url, alt: "Loiro iluminado com mechas suaves, feito no salão", w: 1284, h: 2283 },
-  { src: adCor.url, alt: "Antes e depois de correção de cor com morena iluminada", w: 1277, h: 1232 },
-  { src: noivaBuque.url, alt: "Noiva sorrindo com maquiagem de Gerriane e buquê branco", w: 1072, h: 1424 },
-  { src: ruivo.url, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1449, h: 2576 },
-  { src: adAlisado.url, alt: "Antes e depois de alinhamento dos fios, liso com brilho", w: 1271, h: 1238 },
-  { src: cachos.url, alt: "Cliente com cachos longos e volume definido", w: 1086, h: 1448 },
-  { src: noivaVeu.url, alt: "Penteado de noiva com véu sendo finalizado", w: 1451, h: 2576 },
-  { src: pixie.url, alt: "Corte curto estilo pixie em cabelo escuro", w: 1215, h: 2160 },
-  { src: adEscova.url, alt: "Antes e depois de cronoterapia capilar com escova modelada", w: 1254, h: 1254 },
-  { src: noivaVestido.url, alt: "Noiva de costas com véu e penteado preso", w: 1447, h: 2576 },
-  { src: corteCurto.url, alt: "Corte curto repicado em tom castanho", w: 1449, h: 2576 },
+  { src: mechasIluminadas, alt: "Loiro iluminado com mechas suaves, feito no salão", w: 1284, h: 2283 },
+  { src: adCor, alt: "Antes e depois de correção de cor com morena iluminada", w: 1277, h: 1232 },
+  { src: noivaBuque, alt: "Noiva sorrindo com maquiagem de Gerriane e buquê branco", w: 1072, h: 1424 },
+  { src: ruivo, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1449, h: 2576 },
+  { src: adAlisado, alt: "Antes e depois de alinhamento dos fios, liso com brilho", w: 1271, h: 1238 },
+  { src: cachos, alt: "Cliente com cachos longos e volume definido", w: 1086, h: 1448 },
+  { src: noivaVeu, alt: "Penteado de noiva com véu sendo finalizado", w: 1451, h: 2576 },
+  { src: pixie, alt: "Corte curto estilo pixie em cabelo escuro", w: 1215, h: 2160 },
+  { src: adEscova, alt: "Antes e depois de cronoterapia capilar com escova modelada", w: 1254, h: 1254 },
+  { src: noivaVestido, alt: "Noiva de costas com véu e penteado preso", w: 1447, h: 2576 },
+  { src: corteCurto, alt: "Corte curto repicado em tom castanho", w: 1449, h: 2576 },
 ];
 
 const passos = [
@@ -140,7 +141,7 @@ function Index() {
       <header className={`fixed inset-x-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${scrolled ? "top-0 bg-cacau" : "top-12 bg-transparent"}`}>
         <div className={`${wrap} grid h-20 grid-cols-[1fr_auto_1fr] items-center lg:flex lg:gap-10`}>
           <button className="text-claro lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menu"><Menu className="size-7" /></button>
-          <a href="#inicio" className="justify-self-center lg:justify-self-auto"><img src={logo.url} alt="Casa Salão José Leal" className="h-14 w-auto" /></a>
+          <a href="#inicio" className="justify-self-center lg:justify-self-auto"><img src={logo} alt="Casa Salão José Leal" className="h-14 w-auto" /></a>
           <nav className="hidden flex-1 gap-8 text-[17px] text-claro lg:flex">
             {nav.map(([h, l]) => <a key={h} href={h} className="hover:text-creme">{l}</a>)}
           </nav>
@@ -165,7 +166,7 @@ function Index() {
       <main>
         {/* HERO */}
         <section id="inicio" className="relative flex min-h-[85vh] items-center justify-center overflow-hidden md:min-h-[calc(100svh-3rem)]">
-          <video className="absolute inset-0 size-full object-cover object-[50%_65%]" src={video.url} poster={mechasLoiras.url} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <video className="absolute inset-0 size-full object-cover object-[50%_65%]" src={video} poster={mechasLoiras} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="absolute inset-0 bg-tinta/55" />
           <div className="relative mx-auto max-w-[900px] px-5 py-24 text-center">
             <div className="rise" style={{ animationDelay: "0.15s" }}><Eyebrow light>Casa Salão José Leal · Belém PA</Eyebrow></div>
@@ -210,7 +211,7 @@ function Index() {
 
         {/* SOBRE */}
         <section id="sobre" className="grid md:grid-cols-2">
-          <img src={casal.url} alt="José Leal e Gerriane, casal à frente do salão, em foto preto e branco" loading="lazy" className="aspect-[9/16] w-full object-cover md:aspect-auto md:h-full" />
+          <img src={casal} alt="José Leal e Gerriane, casal à frente do salão, em foto preto e branco" loading="lazy" className="aspect-[9/16] w-full object-cover md:aspect-auto md:h-full" />
           <div className="flex flex-col justify-center bg-areia px-6 py-16 md:px-16 md:py-24">
             <Eyebrow>Quem cuida de você</Eyebrow>
             <h2 className={`${h2} text-cacau`}>José Leal e Gerriane</h2>
@@ -228,7 +229,7 @@ function Index() {
         {/* DESTAQUE MECHAS */}
         <section id="servicos" className="py-16 md:py-28">
           <div className={`${wrap} grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16`}>
-            <img src={mechasLoiras.url} alt="Mechas loiras em camadas, vista de costas" loading="lazy" className="aspect-[9/16] w-full max-w-[460px] object-cover md:justify-self-end" />
+            <img src={mechasLoiras} alt="Mechas loiras em camadas, vista de costas" loading="lazy" className="aspect-[9/16] w-full max-w-[460px] object-cover md:justify-self-end" />
             <div>
               <Eyebrow>O carro chefe da casa</Eyebrow>
               <h2 className={`${h2} text-cacau`}>Mechas e correção de cor</h2>
@@ -279,7 +280,7 @@ function Index() {
 
         {/* BANNER */}
         <section id="destaque" className="relative flex min-h-[420px] items-center justify-center overflow-hidden md:h-[480px]">
-          <img src={noivaBuque.url} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_25%]" />
+          <img src={noivaBuque} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_25%]" />
           <div className="absolute inset-0 bg-tinta/45" />
           <div className="relative max-w-[720px] px-5 py-16 text-center">
             <Eyebrow light>Noivas e eventos</Eyebrow>
@@ -357,7 +358,7 @@ function Index() {
             </div>
             <a href={WHATS} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block underline">Fale conosco</a>
           </div>
-          <img src={logo.url} alt="Casa Salão José Leal" loading="lazy" className="h-24 w-auto md:justify-self-end" />
+          <img src={logo} alt="Casa Salão José Leal" loading="lazy" className="h-24 w-auto md:justify-self-end" />
         </div>
       </footer>
 

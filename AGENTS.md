@@ -31,6 +31,6 @@ use the editor.
 
 ## Casa Salão José Leal site
 - Single-page site in src/routes/index.tsx with # anchor navigation; the client brief asked for one page.
-- All media are Lovable Assets pointers in src/assets (.asset.json); only client-supplied photos, never stock or generated images.
+- Media are the client's real files in public/images (.jpg/.png/.mp4), referenced by path and committed to the repo: the site must also render when deployed outside Lovable (e.g. Vercel), where the asset-host URLs do not resolve. Only client-supplied photos, never stock or generated images.
 - Global `border-radius: 0 !important` in styles.css: brief requires square corners everywhere.
 - Keep scroll-driven header and primary CTA visibility in useHeaderScroll; measuring the real CTA avoids viewport-dependent scroll thresholds.
