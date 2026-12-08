@@ -6,7 +6,7 @@ import { Menu, X, Star, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 const logo = "/images/logo-jose-leal.png";
 const video = "/images/salao-video-2.mp4";
 const videoPoster = "/images/salao-video-2-poster.jpg";
-const casal = "/images/espelhos-flores-salao.jpg";
+const fotoSobre = "/images/cabelo-liso-escuro-maquiagem.png";
 const mechasLoiras = "/images/mechas-loiras.jpg";
 const mechasIluminadas = "/images/mechas-iluminadas.jpg";
 const ruivo = "/images/ruivo-cobre.jpg";
@@ -251,7 +251,9 @@ function Index() {
 
         {/* SOBRE */}
         <section id="sobre" className="grid md:grid-cols-2">
-          <img src={casal} alt="Espelhos de maquiagem do salão decorados com flores" loading="lazy" className="aspect-[9/16] w-full object-cover md:aspect-auto md:h-full" />
+          <div className="relative aspect-[9/16] md:aspect-auto">
+            <img src={fotoSobre} alt="Mulher com cabelo liso e escuro e maquiagem em tons neutros" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
+          </div>
           <div className="flex flex-col justify-center bg-areia px-6 py-16 md:px-16 md:py-24">
             <Eyebrow>Quem cuida de você</Eyebrow>
             <h2 className={`${h2} text-cacau`}>Beleza Que Brilha, Confiança Que Transforma!</h2>
@@ -322,7 +324,7 @@ function Index() {
         {/* HOME CARE */}
         <section id="home-care" className="py-16 md:py-28">
           <div className={`${wrap} text-center`}>
-            <Eyebrow>Leve pra casa</Eyebrow>
+            <Eyebrow>LEAL PROFISSIONAL</Eyebrow>
             <h2 className={`${h2} text-cacau`}>Conheça nossos produtos profissionais Home Care</h2>
             <p className="mt-6 text-[16px] leading-[1.6]">Cuide dos seus fios em casa com shampoo, máscara e o finalizador Crystal Oil da Leal Professional.</p>
             <div className="mx-auto mt-8 grid max-w-[960px] grid-cols-3 gap-2 sm:gap-6">
