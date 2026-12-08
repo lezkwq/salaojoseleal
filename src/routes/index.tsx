@@ -5,7 +5,7 @@ import { Menu, X, Star, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 // Fotos e vídeo originais do cliente, copiados para public/images: arquivos reais no repositório.
 const logo = "/images/logo-jose-leal.png";
 const video = "/images/salao-video.mp4";
-const casal = "/images/jose-leal-gerriane.jpg";
+const casal = "/images/espelhos-flores-salao.jpg";
 const mechasLoiras = "/images/mechas-loiras.jpg";
 const mechasIluminadas = "/images/mechas-iluminadas.jpg";
 const ruivo = "/images/ruivo-cobre.jpg";
@@ -79,7 +79,7 @@ const depoimentos = [
 ] as const;
 
 const galeria = [
-  { src: mechasIluminadas, alt: "Loiro iluminado com mechas suaves, feito no salão", w: 1284, h: 2283 },
+  { src: mechasLoiras, alt: "Mechas loiras em camadas, vista de costas", w: 1449, h: 2576 },
   { src: adCor, alt: "Antes e depois de correção de cor com morena iluminada", w: 1277, h: 1232 },
   { src: noivaBuque, alt: "Noiva sorrindo com maquiagem de Gerriane e buquê branco", w: 1072, h: 1424 },
   { src: ruivo, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1449, h: 2576 },
@@ -103,8 +103,21 @@ const duvidas = [
   ["Preciso agendar antes de ir?", "Sim. O atendimento é com horário agendado, e o jeito mais rápido de marcar é pelo WhatsApp."],
   ["Vocês corrigem cor feita em outro lugar?", "Sim, correção de cor é uma das especialidades do José. A avaliação no salão define quantas sessões o seu fio precisa."],
   ["Quais formas de pagamento vocês aceitam?", "Cartão de crédito, cartão de débito e pagamento por aproximação no celular."],
-  ["Fazem maquiagem para noivas e eventos?", "Fazem. A Gerriane cuida da maquiagem social e de noivas, e também trabalha com maquiagem permanente."],
-];
+  [
+    "Fazem maquiagem para noivas e eventos?",
+    <>
+      Trabalhamos com maquiagem profissional, valorizando seus traços, sua essência e o seu estilo, para que você se sinta linda, confiante e radiante em cada ocasião.
+      <br />
+      👰🏻‍♀️ Maquiagem para noivas
+      <br />
+      ✨ Maquiagem para formandas
+      <br />
+      💖 Maquiagem para 15 anos
+      <br />
+      🥂 Maquiagem para eventos e ocasiões especiais
+    </>,
+  ],
+] as const;
 
 function Btn({ href, children, variant = "cacau", className = "", ref }: { href: string; children: React.ReactNode; variant?: "cacau" | "tinta" | "coral" | "claro"; className?: string; ref?: React.Ref<HTMLAnchorElement> }) {
   const v = {
@@ -211,17 +224,34 @@ function Index() {
 
         {/* SOBRE */}
         <section id="sobre" className="grid md:grid-cols-2">
-          <img src={casal} alt="José Leal e Gerriane, casal à frente do salão, em foto preto e branco" loading="lazy" className="aspect-[9/16] w-full object-cover md:aspect-auto md:h-full" />
+          <img src={casal} alt="Espelhos de maquiagem do salão decorados com flores" loading="lazy" className="aspect-[9/16] w-full object-cover md:aspect-auto md:h-full" />
           <div className="flex flex-col justify-center bg-areia px-6 py-16 md:px-16 md:py-24">
             <Eyebrow>Quem cuida de você</Eyebrow>
-            <h2 className={`${h2} text-cacau`}>José Leal e Gerriane</h2>
+            <h2 className={`${h2} text-cacau`}>Beleza Que Brilha, Confiança Que Transforma!</h2>
             <p className="mt-6 text-[16px] leading-[1.6]">
-              O José é o cabelo da casa. Especialista em mechas e correção de cor, também trabalha com corte, cronoterapia capilar e redirecionamento capilar, com formação na Pivot Point.
+              Seja bem-vinda a casa salãoJoséLeal, um espaço dedicado à beleza, autoestima e cuidado pessoal.
             </p>
             <p className="mt-4 text-[16px] leading-[1.6]">
-              A Gerriane é a maquiagem. Faz make de noiva, de evento e maquiagem permanente, sempre pensando no que valoriza o seu rosto e combina com o cabelo que o José acabou de fazer.
+              Nossa missão é proporcionar experiências únicas, valorizando a beleza de cada cliente com profissionalismo, dedicação e técnicas modernas.
             </p>
-            <p className="mt-4 text-[16px] leading-[1.6]">Além disso, o salão faz tranças, tratamento com shampoo e condicionador e depilação.</p>
+            <p className="mt-4 text-[16px] leading-[1.6]">
+              Mais do que transformar cabelos, queremos despertar confiança, elevar a autoestima e fazer você se sentir ainda mais linda.
+            </p>
+            <h3 className="mt-6 font-serif text-[21px] text-tinta">Nossos serviços</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-[16px] leading-[1.6] marker:text-cacau">
+              <li>Coloração e transformação capilar</li>
+              <li>Mechas e loiros personalizados</li>
+              <li>Cortes com visagismo</li>
+              <li>Tratamentos profissionais</li>
+              <li>Hidratação e reconstrução capilar</li>
+              <li>Alinhamento e controle de frizz</li>
+              <li>Cuidados e manutenção dos fios em casa</li>
+            </ul>
+            <h3 className="mt-6 font-serif text-[21px] text-tinta">Nossa essência</h3>
+            <p className="mt-2 text-[16px] leading-[1.6]">
+              Cada cliente tem uma beleza única. Por isso, trabalhamos com atenção aos detalhes, qualidade e amor pelo que fazemos.
+            </p>
+            <p className="mt-4 text-[16px] font-semibold leading-[1.6] text-cacau">Sua beleza merece esse cuidado!</p>
             <div className="mt-8"><Btn href={WHATS} variant="tinta">Conversar com a gente</Btn></div>
           </div>
         </section>
@@ -229,7 +259,7 @@ function Index() {
         {/* DESTAQUE MECHAS */}
         <section id="servicos" className="py-16 md:py-28">
           <div className={`${wrap} grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16`}>
-            <img src={mechasLoiras} alt="Mechas loiras em camadas, vista de costas" loading="lazy" className="aspect-[9/16] w-full max-w-[460px] object-cover md:justify-self-end" />
+            <img src={mechasIluminadas} alt="Loiro iluminado com mechas suaves, feito no salão" loading="lazy" className="aspect-[9/16] w-full max-w-[460px] object-cover md:justify-self-end" />
             <div>
               <Eyebrow>O carro chefe da casa</Eyebrow>
               <h2 className={`${h2} text-cacau`}>Mechas e correção de cor</h2>
@@ -284,8 +314,10 @@ function Index() {
           <div className="absolute inset-0 bg-tinta/45" />
           <div className="relative max-w-[720px] px-5 py-16 text-center">
             <Eyebrow light>Noivas e eventos</Eyebrow>
-            <h2 className={`${h2} text-claro`}>No dia mais esperado, cabelo e make saem da mesma casa</h2>
-            <p className="mt-4 text-[16px] leading-[1.6] text-claro">O José faz o penteado, a Gerriane faz a maquiagem. Tudo pensado junto.</p>
+            <h2 className={`${h2} text-claro`}>O seu grande dia merece ser simplesmente inesquecível!</h2>
+            <p className="mt-4 text-[16px] leading-[1.6] text-claro">
+              O Dia da Noiva é muito mais do que beleza: é um momento de amor, cuidado, emoção e preparação para viver um dos capítulos mais especiais da sua história. ❤️
+            </p>
             <div className="mt-8"><Btn href={WHATS} variant="coral" className="w-full sm:w-auto">Reservar minha data</Btn></div>
           </div>
         </section>
