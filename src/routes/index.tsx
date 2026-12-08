@@ -4,8 +4,10 @@ import { useHeaderScroll } from "@/hooks/use-header-scroll";
 import { Menu, X, Star, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 // Fotos e vídeo originais do cliente, copiados para public/images: arquivos reais no repositório.
 const logo = "/images/logo-jose-leal.png";
-const video = "/images/salao-video.mp4";
+const video = "/images/salao-video-2.mp4";
+const videoPoster = "/images/salao-video-2-poster.jpg";
 const casal = "/images/espelhos-flores-salao.jpg";
+const kitHomeCare = "/images/kit-home-care.jpg";
 const mechasLoiras = "/images/mechas-loiras.jpg";
 const mechasIluminadas = "/images/mechas-iluminadas.jpg";
 const ruivo = "/images/ruivo-cobre.jpg";
@@ -20,6 +22,7 @@ const adCor = "/images/antes-depois-cor.jpg";
 const adEscova = "/images/antes-depois-escova.jpg";
 
 const WHATS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria agendar um horário no salão")}`;
+const WHATS_PRODUTOS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria saber mais sobre os produtos Home Care")}`;
 const INSTA = "https://www.instagram.com/salaojoseleal/";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=R.+Rio+Tapaj%C3%B3s,+46,+Maracangalha,+Bel%C3%A9m+PA";
 
@@ -37,9 +40,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Casa Salão José Leal | Mechas, correção de cor e maquiagem em Belém" },
-      { name: "description", content: "Mechas, correção de cor, maquiagem e cronoterapia capilar com José Leal e Gerriane, em Belém PA. Nota 5,0 no Google. Agende pelo WhatsApp." },
+      { name: "description", content: "Mechas, correção de cor, maquiagem e cronoterapia capilar na Casa Salão José Leal, em Belém PA. Nota 5,0 no Google. Agende pelo WhatsApp." },
       { property: "og:title", content: "Casa Salão José Leal, Belém PA" },
-      { property: "og:description", content: "José Leal no cabelo, Gerriane na maquiagem. Atendimento com hora marcada." },
+      { property: "og:description", content: "Mechas, correção de cor e maquiagem na Casa Salão José Leal. Atendimento com hora marcada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -81,7 +84,7 @@ const depoimentos = [
 const galeria = [
   { src: mechasLoiras, alt: "Mechas loiras em camadas, vista de costas", w: 1449, h: 2576 },
   { src: adCor, alt: "Antes e depois de correção de cor com morena iluminada", w: 1277, h: 1232 },
-  { src: noivaBuque, alt: "Noiva sorrindo com maquiagem de Gerriane e buquê branco", w: 1072, h: 1424 },
+  { src: noivaBuque, alt: "Noiva sorrindo com maquiagem profissional e buquê branco", w: 1072, h: 1424 },
   { src: ruivo, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1449, h: 2576 },
   { src: adAlisado, alt: "Antes e depois de alinhamento dos fios, liso com brilho", w: 1271, h: 1238 },
   { src: cachos, alt: "Cliente com cachos longos e volume definido", w: 1086, h: 1448 },
@@ -95,13 +98,13 @@ const galeria = [
 const passos = [
   ["01", "Chame no WhatsApp", "Conte o que você quer fazer e, se tiver, mande uma foto do seu cabelo hoje."],
   ["02", "Combine o horário", "O atendimento é com hora marcada, então seu horário fica reservado só pra você."],
-  ["03", "Avaliação no salão", "Antes de qualquer química, o José olha a saúde do fio e explica o caminho até a cor."],
+  ["03", "Avaliação no salão", "Antes de qualquer química, avaliamos a saúde do fio e explicamos o caminho até a cor."],
   ["04", "Resultado e cuidado", "Você sai com o cabelo pronto e com orientação de como manter em casa."],
 ];
 
 const duvidas = [
   ["Preciso agendar antes de ir?", "Sim. O atendimento é com horário agendado, e o jeito mais rápido de marcar é pelo WhatsApp."],
-  ["Vocês corrigem cor feita em outro lugar?", "Sim, correção de cor é uma das especialidades do José. A avaliação no salão define quantas sessões o seu fio precisa."],
+  ["Vocês corrigem cor feita em outro lugar?", "Sim, correção de cor é uma das especialidades da casa. A avaliação no salão define quantas sessões o seu fio precisa."],
   ["Quais formas de pagamento vocês aceitam?", "Cartão de crédito, cartão de débito e pagamento por aproximação no celular."],
   [
     "Fazem maquiagem para noivas e eventos?",
@@ -179,7 +182,7 @@ function Index() {
       <main>
         {/* HERO */}
         <section id="inicio" className="relative flex min-h-[85vh] items-center justify-center overflow-hidden md:min-h-[calc(100svh-3rem)]">
-          <video className="absolute inset-0 size-full object-cover object-[50%_65%]" src={video} poster={mechasLoiras} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <video className="absolute inset-0 size-full object-cover object-[50%_65%] md:object-[50%_45%]" src={video} poster={videoPoster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="absolute inset-0 bg-tinta/55" />
           <div className="relative mx-auto max-w-[900px] px-5 py-24 text-center">
             <div className="rise" style={{ animationDelay: "0.15s" }}><Eyebrow light>Casa Salão José Leal · Belém PA</Eyebrow></div>
@@ -187,7 +190,7 @@ function Index() {
               Mechas e correção de cor com quem entende de fio
             </h1>
             <p className="rise mx-auto max-w-[800px] text-[19px] leading-[1.55] tracking-[0.6px] text-claro" style={{ animationDelay: "0.47s" }}>
-              José Leal cuida do seu cabelo, Gerriane da sua maquiagem. Um casal, um salão e horário marcado só pra você.
+              Um casal especializado em cabelo e maquiagem, com horário marcado só pra você.
             </p>
             <div className="rise mt-10 flex flex-col items-center justify-center gap-3 min-[600px]:flex-row min-[600px]:gap-[18px]" style={{ animationDelay: "0.62s" }}>
               <Btn ref={heroCtaRef} href={WHATS} className="w-full max-w-[320px] min-[600px]:w-[318px]">Agendar horário</Btn>
@@ -264,7 +267,7 @@ function Index() {
               <Eyebrow>O carro chefe da casa</Eyebrow>
               <h2 className={`${h2} text-cacau`}>Mechas e correção de cor</h2>
               <p className="mt-6 text-[16px] leading-[1.6]">
-                Loiro que ficou amarelo, mecha manchada, cor que desbotou rápido. Boa parte de quem chega aqui vem de uma química que não deu certo. O José começa pela avaliação do fio e monta o caminho até a cor que você quer, sem queimar o cabelo pra chegar lá.
+                Loiro que ficou amarelo, mecha manchada, cor que desbotou rápido. Boa parte de quem chega aqui vem de uma química que não deu certo. Começamos pela avaliação do fio e montamos o caminho até a cor que você quer, sem queimar o cabelo pra chegar lá.
               </p>
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[["Mechas e iluminado", "Loiro, morena iluminada e acobreado com transição suave."], ["Correção de cor", "Para quem precisa recuperar uma cor que saiu do controle."], ["Cronoterapia capilar", "Tratamento que devolve força e brilho antes e depois da química."], ["Corte e redirecionamento", "Corte que acompanha o caimento natural do seu fio."]].map(([t, d]) => (
@@ -289,6 +292,19 @@ function Index() {
               ))}
             </div>
             <div className="mt-10 text-center"><Btn href={INSTA} variant="tinta"><InstaIcon className="size-4" /> Ver mais no Instagram</Btn></div>
+          </div>
+        </section>
+
+        {/* HOME CARE */}
+        <section id="home-care" className="py-16 md:py-28">
+          <div className={`${wrap} grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16`}>
+            <img src={kitHomeCare} alt="Kit de produtos profissionais Leal Professional para cuidado em casa" width={1170} height={1280} loading="lazy" className="w-full max-w-[460px] justify-self-center md:justify-self-end" />
+            <div>
+              <Eyebrow>Leve pra casa</Eyebrow>
+              <h2 className={`${h2} text-cacau`}>Conheça nossos produtos profissionais Home Care</h2>
+              <p className="mt-6 text-[16px] leading-[1.6]">Cuide dos seus fios em casa com shampoo, máscara e o finalizador Crystal Oil da Leal Professional.</p>
+              <div className="mt-8"><Btn href={WHATS_PRODUTOS} variant="tinta">Quero saber mais</Btn></div>
+            </div>
           </div>
         </section>
 
@@ -317,6 +333,9 @@ function Index() {
             <h2 className={`${h2} text-claro`}>O seu grande dia merece ser simplesmente inesquecível!</h2>
             <p className="mt-4 text-[16px] leading-[1.6] text-claro">
               O Dia da Noiva é muito mais do que beleza: é um momento de amor, cuidado, emoção e preparação para viver um dos capítulos mais especiais da sua história. ❤️
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.6] text-claro">
+              No nosso salão, cada detalhe é pensado com carinho para que você se sinta linda, confiante e radiante ao dizer o tão esperado SIM! 💍
             </p>
             <div className="mt-8"><Btn href={WHATS} variant="coral" className="w-full sm:w-auto">Reservar minha data</Btn></div>
           </div>
