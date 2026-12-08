@@ -24,6 +24,7 @@ const WHATS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim 
 const WHATS_PRODUTOS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria saber mais sobre os produtos Home Care")}`;
 const INSTA = "https://www.instagram.com/salaojoseleal/";
 const MAPS = "https://www.google.com/maps/place/Casa+Sal%C3%A3ojoseleal/@-1.4041885,-48.4879795,17z/data=!3m1!4b1!4m6!3m5!1s0x92a4893a92abe171:0x19d1d69e52e42e1!8m2!3d-1.4041939!4d-48.4854046!16s%2Fg%2F11h52s0qcr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
+const MAPS_EMBED = "https://www.google.com/maps?cid=116281506035286753&output=embed&hl=pt-BR";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -394,7 +395,27 @@ function Index() {
               <Btn href={MAPS} variant="claro"><MapPin className="size-4" /> Abrir no mapa</Btn>
             </div>
           </div>
-          <iframe title="Mapa do salão em Belém" src="https://www.google.com/maps?q=R.+Rio+Tapaj%C3%B3s,+46,+Maracangalha,+Bel%C3%A9m+PA&output=embed" loading="lazy" className="aspect-square w-full border-0 md:aspect-auto md:h-full md:min-h-[480px]" />
+          <div className="relative aspect-square w-full bg-areia-clara md:aspect-auto md:min-h-[480px]">
+            <iframe
+              title="Prévia do mapa da Casa Salão José Leal"
+              src={MAPS_EMBED}
+              loading="lazy"
+              aria-hidden="true"
+              inert
+              className="pointer-events-none absolute inset-0 size-full border-0"
+            />
+            <a
+              href={MAPS}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir no Maps a ficha da Casa Salão José Leal"
+              className="group absolute inset-0 flex items-end p-4 pb-9 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cacau"
+            >
+              <span className="inline-flex items-center gap-2 bg-tinta px-4 py-3 text-[15px] font-medium text-claro group-hover:brightness-125">
+                <MapPin className="size-4" aria-hidden="true" /> Abrir no Maps
+              </span>
+            </a>
+          </div>
         </section>
 
         {/* CTA FINAL */}
