@@ -3,48 +3,115 @@ import { useState } from "react";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
 import { Menu, X, Star, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 // Fotos e vídeo originais do cliente, copiados para public/images: arquivos reais no repositório.
-const logo = "/images/logo-jose-leal.png";
-const video = "/images/salao-video-2.mp4";
-const videoPoster = "/images/salao-video-2-poster.jpg";
-const fotoSobre = "/images/cabelo-liso-escuro-maquiagem.png";
-const mechasIluminadas = "/images/mechas-iluminadas.jpg";
-const ruivo = "/images/ruivo-cobre.jpg";
+const logo = "/images/logo-jose-leal.webp";
+const video = "/images/salao-video-2-web.mp4";
+const videoPoster = "/images/salao-video-2-poster.webp";
+const fotoSobre = "/images/cabelo-liso-escuro-maquiagem.webp";
+const mechasIluminadas = "/images/mechas-iluminadas.webp";
+const ruivo = "/images/ruivo-cobre.webp";
 const noivaVestidoBordado = "/images/noiva-vestido-bordado.jpg";
 const maquiagemDelineado = "/images/maquiagem-delineado.jpg";
 const noivaBuque = "/images/noiva-buque.jpg";
-const noivaVeu = "/images/noiva-veu.jpg";
+const noivaVeu = "/images/noiva-veu.webp";
 const noivaVestido = "/images/noiva-vestido.jpg";
 const cachos = "/images/cachos-volume.jpg";
 const pixie = "/images/corte-pixie.jpg";
-const corteCurto = "/images/cliente-corte-curto.jpg";
+const corteCurto = "/images/cliente-corte-curto.webp";
 const adAlisado = "/images/antes-depois-alisado.jpg";
 const adEscova = "/images/antes-depois-escova.jpg";
 
-const WHATS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria agendar um horário no salão")}`;
-const WHATS_PRODUTOS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria saber mais sobre os produtos Home Care")}`;
+const SITE_URL = "https://www.salaojoseleal.com.br/";
+const BUSINESS_NAME = "Casa Salão José Leal";
+const PHONE = "+5591981517903";
+const STREET_ADDRESS = "R. Rio Tapajós, 46, Maracangalha";
+const CITY = "Belém";
+const STATE = "PA";
+const POSTAL_CODE = "66110-135";
+const WHATS = `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent("Olá, vim pelo site e queria agendar um horário no salão")}`;
+const WHATS_PRODUTOS = `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent("Olá, vim pelo site e queria saber mais sobre os produtos Home Care")}`;
 const INSTA = "https://www.instagram.com/salaojoseleal/";
 const MAPS = "https://www.google.com/maps/place/Casa+Sal%C3%A3ojoseleal/@-1.4041885,-48.4879795,17z/data=!3m1!4b1!4m6!3m5!1s0x92a4893a92abe171:0x19d1d69e52e42e1!8m2!3d-1.4041939!4d-48.4854046!16s%2Fg%2F11h52s0qcr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
 const MAPS_EMBED = "https://www.google.com/maps?cid=116281506035286753&output=embed&hl=pt-BR";
 
+const title = "Casa Salão José Leal | Mechas, correção de cor e maquiagem em Belém";
+const description = "Mechas, correção de cor, maquiagem e cronoterapia capilar na Casa Salão José Leal, em Belém PA. Nota 5,0 no Google. Agende pelo WhatsApp.";
+const socialTitle = "Casa Salão José Leal, Belém PA";
+const socialDescription = "Mechas, correção de cor e maquiagem na Casa Salão José Leal. Atendimento com hora marcada.";
+const socialImage = new URL("/images/mechas-belem-casa-salao-jose-leal.jpg", SITE_URL).href;
+const socialImageAlt = `Cabelo loiro com mechas suaves na ${BUSINESS_NAME}`;
+
+const servicosCapilares = [
+  "Coloração e transformação capilar",
+  "Mechas e loiros personalizados",
+  "Cortes com visagismo",
+  "Tratamentos profissionais",
+  "Hidratação e reconstrução capilar",
+  "Alinhamento e controle de frizz",
+  "Cuidados e manutenção dos fios em casa",
+];
+const servicosMaquiagem = [
+  "Maquiagem para noivas",
+  "Maquiagem para formandas",
+  "Maquiagem para 15 anos",
+  "Maquiagem para eventos e ocasiões especiais",
+] as const;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HairSalon",
-  name: "Casa Salão José Leal",
-  telephone: "+55 91 98151-7903",
-  address: { "@type": "PostalAddress", streetAddress: "R. Rio Tapajós, 46, Maracangalha", addressLocality: "Belém", addressRegion: "PA", postalCode: "66110-135", addressCountry: "BR" },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "8" },
-  sameAs: [INSTA],
+  "@id": `${SITE_URL}#negocio`,
+  name: BUSINESS_NAME,
+  url: SITE_URL,
+  image: [socialImage],
+  logo: new URL(logo, SITE_URL).href,
+  telephone: PHONE,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: STREET_ADDRESS,
+    addressLocality: CITY,
+    addressRegion: STATE,
+    postalCode: POSTAL_CODE,
+    addressCountry: "BR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: -1.4041939, longitude: -48.4854046 },
+  hasMap: MAPS,
+  areaServed: `${CITY}, ${STATE}`,
+  sameAs: [INSTA, MAPS],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços",
+    itemListElement: [...servicosCapilares, "Correção de cor", "Cronoterapia capilar", ...servicosMaquiagem].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  },
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Casa Salão José Leal | Mechas, correção de cor e maquiagem em Belém" },
-      { name: "description", content: "Mechas, correção de cor, maquiagem e cronoterapia capilar na Casa Salão José Leal, em Belém PA. Nota 5,0 no Google. Agende pelo WhatsApp." },
-      { property: "og:title", content: "Casa Salão José Leal, Belém PA" },
-      { property: "og:description", content: "Mechas, correção de cor e maquiagem na Casa Salão José Leal. Atendimento com hora marcada." },
+      { title },
+      { name: "description", content: description },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: socialTitle },
+      { property: "og:description", content: socialDescription },
+      { property: "og:image", content: socialImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: socialImageAlt },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: BUSINESS_NAME },
+      { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: socialImage },
+      { name: "twitter:image:alt", content: socialImageAlt },
+    ],
+    links: [
+      { rel: "canonical", href: SITE_URL },
+      { rel: "preload", as: "image", href: videoPoster, fetchPriority: "high" },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
@@ -85,14 +152,14 @@ const galeria = [
   { src: noivaVestidoBordado, alt: "Noiva com maquiagem suave, acessório floral no cabelo e vestido branco bordado", w: 1200, h: 1600 },
   { src: maquiagemDelineado, alt: "Maquiagem com delineado esfumado e gloss rosado", w: 1200, h: 1600 },
   { src: noivaBuque, alt: "Noiva sorrindo com maquiagem profissional e buquê branco", w: 1072, h: 1424 },
-  { src: ruivo, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1449, h: 2576 },
+  { src: ruivo, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1000, h: 1778 },
   { src: adAlisado, alt: "Antes e depois de alinhamento dos fios, liso com brilho", w: 1271, h: 1238 },
   { src: cachos, alt: "Cliente com cachos longos e volume definido", w: 1086, h: 1448 },
-  { src: noivaVeu, alt: "Penteado de noiva com véu sendo finalizado", w: 1451, h: 2576 },
+  { src: noivaVeu, alt: "Penteado de noiva com véu sendo finalizado", w: 1000, h: 1775 },
   { src: pixie, alt: "Corte curto estilo pixie em cabelo escuro", w: 1215, h: 2160 },
   { src: adEscova, alt: "Antes e depois de cronoterapia capilar com escova modelada", w: 1254, h: 1254 },
   { src: noivaVestido, alt: "Noiva de costas com véu e penteado preso", w: 1447, h: 2576 },
-  { src: corteCurto, alt: "Corte curto repicado em tom castanho", w: 1449, h: 2576 },
+  { src: corteCurto, alt: "Corte curto repicado em tom castanho", w: 1000, h: 1778 },
 ];
 
 const homeCarePhotos = [
@@ -144,13 +211,13 @@ const duvidas = [
     <>
       Trabalhamos com maquiagem profissional, valorizando seus traços, sua essência e o seu estilo, para que você se sinta linda, confiante e radiante em cada ocasião.
       <br />
-      👰🏻‍♀️ Maquiagem para noivas
+      👰🏻‍♀️ {servicosMaquiagem[0]}
       <br />
-      ✨ Maquiagem para formandas
+      ✨ {servicosMaquiagem[1]}
       <br />
-      💖 Maquiagem para 15 anos
+      💖 {servicosMaquiagem[2]}
       <br />
-      🥂 Maquiagem para eventos e ocasiões especiais
+      🥂 {servicosMaquiagem[3]}
     </>,
   ],
 ] as const;
@@ -190,7 +257,7 @@ function Index() {
       <header className={`fixed inset-x-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${scrolled ? "top-0 bg-cacau" : "top-12 bg-transparent"}`}>
         <div className={`${wrap} grid h-20 grid-cols-[1fr_auto_1fr] items-center lg:flex lg:gap-10`}>
           <button className="text-claro lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menu"><Menu className="size-7" /></button>
-          <a href="#inicio" className="justify-self-center lg:justify-self-auto"><img src={logo} alt="Casa Salão José Leal" className="h-14 w-auto" /></a>
+          <a href="#inicio" className="justify-self-center lg:justify-self-auto"><img src={logo} alt={BUSINESS_NAME} width={384} height={256} className="h-14 w-auto" /></a>
           <nav className="hidden flex-1 gap-8 text-[17px] text-claro lg:flex">
             {nav.map(([h, l]) => <a key={h} href={h} className="hover:text-creme">{l}</a>)}
           </nav>
@@ -215,7 +282,7 @@ function Index() {
       <main>
         {/* HERO */}
         <section id="inicio" className="relative flex min-h-[85vh] items-center justify-center overflow-hidden md:min-h-[calc(100svh-3rem)]">
-          <video className="absolute inset-0 size-full object-cover object-[50%_65%] md:object-[50%_45%]" src={video} poster={videoPoster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <video className="absolute inset-0 size-full object-cover object-[50%_65%] md:object-[50%_45%]" src={video} poster={videoPoster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
           <div className="absolute inset-0 bg-tinta/55" />
           <div className="relative mx-auto max-w-[900px] px-5 py-24 text-center">
             <div className="rise" style={{ animationDelay: "0.15s" }}>
@@ -263,7 +330,7 @@ function Index() {
         {/* SOBRE */}
         <section id="sobre" className="grid md:grid-cols-2">
           <div className="relative aspect-[9/16] md:aspect-auto">
-            <img src={fotoSobre} alt="Mulher com cabelo liso e escuro e maquiagem em tons neutros" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
+            <img src={fotoSobre} alt="Mulher com cabelo liso e escuro e maquiagem em tons neutros" width={473} height={1227} loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
           </div>
           <div className="flex flex-col justify-center bg-areia px-6 py-16 md:px-16 md:py-24">
             <Eyebrow>Quem cuida de você</Eyebrow>
@@ -279,13 +346,7 @@ function Index() {
             </p>
             <h3 className="mt-6 font-serif text-[21px] text-tinta">Nossos serviços</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-[16px] leading-[1.6] marker:text-cacau">
-              <li>Coloração e transformação capilar</li>
-              <li>Mechas e loiros personalizados</li>
-              <li>Cortes com visagismo</li>
-              <li>Tratamentos profissionais</li>
-              <li>Hidratação e reconstrução capilar</li>
-              <li>Alinhamento e controle de frizz</li>
-              <li>Cuidados e manutenção dos fios em casa</li>
+              {servicosCapilares.map((servico) => <li key={servico}>{servico}</li>)}
             </ul>
             <h3 className="mt-6 font-serif text-[21px] text-tinta">Nossa essência</h3>
             <p className="mt-2 text-[16px] leading-[1.6]">
@@ -299,7 +360,7 @@ function Index() {
         {/* DESTAQUE MECHAS */}
         <section id="servicos" className="py-16 md:py-28">
           <div className={`${wrap} grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16`}>
-            <img src={mechasIluminadas} alt="Loiro iluminado com mechas suaves, feito no salão" loading="lazy" className="aspect-[9/16] w-full max-w-[460px] object-cover md:justify-self-end" />
+            <img src={mechasIluminadas} alt="Loiro iluminado com mechas suaves, feito no salão" width={1000} height={1778} loading="lazy" className="aspect-[9/16] w-full max-w-[460px] object-cover md:justify-self-end" />
             <div>
               <Eyebrow>O carro chefe da casa</Eyebrow>
               <h2 className={`${h2} text-cacau`}>Mechas e correção de cor</h2>
@@ -368,7 +429,7 @@ function Index() {
 
         {/* BANNER */}
         <section id="destaque" className="relative flex min-h-[420px] items-center justify-center overflow-hidden md:h-[480px]">
-          <img src={noivaBuque} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_25%]" />
+          <img src={noivaBuque} alt="" width={1072} height={1424} loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_25%]" />
           <div className="absolute inset-0 bg-tinta/45" />
           <div className="relative max-w-[720px] px-5 py-16 text-center">
             <Eyebrow light>Noivas e eventos</Eyebrow>
@@ -390,12 +451,12 @@ function Index() {
             <div className="mt-10 border-t border-[#DDD]">
               {duvidas.map(([q, a], i) => (
                 <div key={q} className="border-b border-[#DDD]">
-                  <button onClick={() => setFaq(faq === i ? null : i)} aria-expanded={faq === i} className="flex w-full items-center gap-4 py-5 text-left text-[16px] text-tinta">
+                  <button type="button" onClick={() => setFaq(faq === i ? null : i)} aria-expanded={faq === i} aria-controls={`resposta-${i}`} className="flex w-full items-center gap-4 py-5 text-left text-[16px] text-tinta">
                     <span className="flex size-6 shrink-0 items-center justify-center border border-cacau text-[13px] text-cacau" aria-hidden="true">?</span>
                     <span className="min-w-0 flex-1">{q}</span>
                     <ChevronDown className={`size-5 shrink-0 transition ${faq === i ? "rotate-180" : ""}`} />
                   </button>
-                  {faq === i && <p className="pb-6 pl-10 text-[15px] leading-[1.6]">{a}</p>}
+                  <p id={`resposta-${i}`} hidden={faq !== i} className="pb-6 pl-10 text-[15px] leading-[1.6]">{a}</p>
                 </div>
               ))}
             </div>
@@ -407,7 +468,7 @@ function Index() {
           <div className="flex flex-col justify-center bg-cacau px-6 py-16 text-claro md:px-16">
             <Eyebrow light>Onde estamos</Eyebrow>
             <h2 className={`${h2} text-claro`}>Venha conhecer a casa</h2>
-            <p className="mt-6 flex items-start gap-3 text-[16px] leading-[1.6]"><MapPin className="mt-1 size-5 shrink-0" />R. Rio Tapajós, 46, Maracangalha<br />Belém PA, 66110-135</p>
+            <address className="mt-6 flex items-start gap-3 text-[16px] leading-[1.6] not-italic"><MapPin className="mt-1 size-5 shrink-0" aria-hidden="true" /><span>{STREET_ADDRESS}<br />{CITY} {STATE}, {POSTAL_CODE}</span></address>
             <p className="mt-4 text-[16px] leading-[1.6] text-creme">Atendimento com horário agendado. Aceitamos crédito, débito e aproximação.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Btn href={WHATS} variant="claro"><WhatsIcon className="size-4" /> Agendar</Btn>
@@ -450,28 +511,28 @@ function Index() {
       <footer id="contato" className="bg-cacau pb-28 pt-16 text-creme md:pb-16">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-9 sm:px-6 md:grid-cols-[1fr_1fr_1fr_auto]">
           <div>
-            <h3 className="font-serif text-[18px] text-claro">Explore</h3>
+            <h2 className="font-serif text-[18px] text-claro">Explore</h2>
             <ul className="mt-4">
               {nav.map(([h, l]) => <li key={h}><a href={h} className="block py-2.5 text-[16px] leading-normal md:py-1.5 md:text-[15px]">{l}</a></li>)}
               <li><a href={WHATS} target="_blank" rel="noopener noreferrer" className="block py-2.5 text-[16px] font-medium text-claro md:py-1.5 md:text-[15px]">Agendar horário</a></li>
             </ul>
           </div>
           <div>
-            <h3 className="font-serif text-[18px] text-claro">Horários</h3>
-            <p className="mt-4 font-bold text-claro">Casa Salão José Leal</p>
+            <h2 className="font-serif text-[18px] text-claro">Horários</h2>
+            <p className="mt-4 font-bold text-claro">{BUSINESS_NAME}</p>
             <p className="text-[15px] leading-[1.9]">Atendimento com horário agendado<br />Marque pelo WhatsApp</p>
           </div>
           <div>
-            <h3 className="font-serif text-[18px] text-claro">Fale conosco</h3>
+            <h2 className="font-serif text-[18px] text-claro">Fale conosco</h2>
             <p className="mt-4 font-bold text-claro">Endereço</p>
-            <p className="text-[15px] leading-[1.7]">R. Rio Tapajós, 46, Maracangalha<br />Belém PA</p>
+            <address className="text-[15px] leading-[1.7] not-italic">{STREET_ADDRESS}<br />{CITY} {STATE}</address>
             <div className="mt-4 flex gap-4">
               <a href={WHATS} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-claro"><WhatsIcon className="size-6" /></a>
               <a href={INSTA} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-claro"><InstaIcon className="size-6" /></a>
             </div>
             <a href={WHATS} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block underline">Fale conosco</a>
           </div>
-          <img src={logo} alt="Casa Salão José Leal" loading="lazy" className="h-24 w-auto md:justify-self-end" />
+          <img src={logo} alt={BUSINESS_NAME} width={384} height={256} loading="lazy" className="h-24 w-auto md:justify-self-end" />
         </div>
       </footer>
 
