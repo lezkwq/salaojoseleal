@@ -101,18 +101,30 @@ const homeCarePhotos = [
     alt: "Shampoo e máscara Restore Pós-Química da Leal Professional em embalagens brancas",
     width: 1170,
     height: 1280,
+    detail: {
+      src: "/images/restore-pos-quimica-em-maos.jpg",
+      alt: "Mulher segurando o shampoo e a máscara brancos Restore Pós-Química da Leal Profissional",
+    },
   },
   {
     src: "/images/shampoo-mascara-hair-cycle-stop-metal.jpg",
     alt: "Shampoo e máscara Hair Cycle Stop Metal da Leal Professional em embalagens pretas",
     width: 1170,
     height: 1280,
+    detail: {
+      src: "/images/hair-cycle-stop-metal-em-maos.jpg",
+      alt: "Mulher segurando o shampoo e a máscara pretos Hair Cycle Stop Metal da Leal Profissional",
+    },
   },
   {
     src: "/images/crystal-oil-reparador-de-pontas.jpg",
     alt: "Crystal Oil, reparador de pontas da Leal Professional, em frasco com laço preto",
     width: 960,
     height: 1280,
+    detail: {
+      src: "/images/crystal-oil-aplicacao.jpg",
+      alt: "Mãos usando a válvula do Crystal Oil da Leal Profissional para dosar o reparador de pontas na palma",
+    },
   },
 ];
 
@@ -328,8 +340,11 @@ function Index() {
             <h2 className={`${h2} text-cacau`}>Conheça nossos produtos profissionais Home Care</h2>
             <p className="mt-6 text-[16px] leading-[1.6]">Cuide dos seus fios em casa com shampoo, máscara e o finalizador Crystal Oil da Leal Professional.</p>
             <div className="mx-auto mt-8 grid max-w-[960px] grid-cols-3 gap-2 sm:gap-6">
-              {homeCarePhotos.map(({ src, alt, width, height }) => (
-                <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" className="aspect-[3/4] w-full bg-white object-contain object-bottom" />
+              {homeCarePhotos.map(({ src, alt, width, height, detail }) => (
+                <div key={src} className="space-y-2 sm:space-y-3">
+                  <img src={src} alt={alt} width={width} height={height} loading="lazy" className="aspect-[3/4] w-full bg-white object-contain object-bottom" />
+                  <img src={detail.src} alt={detail.alt} width={960} height={1440} loading="lazy" className="h-auto w-full" />
+                </div>
               ))}
             </div>
             <div className="mt-8"><Btn href={WHATS_PRODUTOS} variant="tinta">Quero saber mais</Btn></div>
