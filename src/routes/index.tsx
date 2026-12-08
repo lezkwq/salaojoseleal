@@ -23,7 +23,7 @@ const adEscova = "/images/antes-depois-escova.jpg";
 const WHATS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria agendar um horário no salão")}`;
 const WHATS_PRODUTOS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria saber mais sobre os produtos Home Care")}`;
 const INSTA = "https://www.instagram.com/salaojoseleal/";
-const MAPS = "https://www.google.com/maps/search/?api=1&query=R.+Rio+Tapaj%C3%B3s,+46,+Maracangalha,+Bel%C3%A9m+PA";
+const MAPS = "https://www.google.com/maps/place/Casa+Sal%C3%A3ojoseleal/@-1.4041885,-48.4879795,17z/data=!3m1!4b1!4m6!3m5!1s0x92a4893a92abe171:0x19d1d69e52e42e1!8m2!3d-1.4041939!4d-48.4854046!16s%2Fg%2F11h52s0qcr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -221,7 +221,7 @@ function Index() {
 
         {/* CREDIBILIDADE */}
         <div className="bg-areia-clara">
-          <a href="https://www.google.com/maps/search/?api=1&query=Casa+Sal%C3%A3o+Jos%C3%A9+Leal+Bel%C3%A9m" target="_blank" rel="noopener noreferrer" className={`${wrap} flex flex-col items-center justify-center gap-2 py-6 text-center sm:flex-row sm:gap-4`}>
+          <a href={MAPS} target="_blank" rel="noopener noreferrer" className={`${wrap} flex flex-col items-center justify-center gap-2 py-6 text-center sm:flex-row sm:gap-4`}>
             <span className="flex gap-1 text-cacau" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-5 fill-current" />)}</span>
             <span className="font-serif text-[22px] text-tinta">5,0 no Google</span>
             <span className="text-[15px]">nota máxima em todas as 8 avaliações</span>
