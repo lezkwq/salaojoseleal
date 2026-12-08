@@ -7,9 +7,10 @@ const logo = "/images/logo-jose-leal.png";
 const video = "/images/salao-video-2.mp4";
 const videoPoster = "/images/salao-video-2-poster.jpg";
 const fotoSobre = "/images/cabelo-liso-escuro-maquiagem.png";
-const mechasLoiras = "/images/mechas-loiras.jpg";
 const mechasIluminadas = "/images/mechas-iluminadas.jpg";
 const ruivo = "/images/ruivo-cobre.jpg";
+const noivaVestidoBordado = "/images/noiva-vestido-bordado.jpg";
+const maquiagemDelineado = "/images/maquiagem-delineado.jpg";
 const noivaBuque = "/images/noiva-buque.jpg";
 const noivaVeu = "/images/noiva-veu.jpg";
 const noivaVestido = "/images/noiva-vestido.jpg";
@@ -17,7 +18,6 @@ const cachos = "/images/cachos-volume.jpg";
 const pixie = "/images/corte-pixie.jpg";
 const corteCurto = "/images/cliente-corte-curto.jpg";
 const adAlisado = "/images/antes-depois-alisado.jpg";
-const adCor = "/images/antes-depois-cor.jpg";
 const adEscova = "/images/antes-depois-escova.jpg";
 
 const WHATS = `https://wa.me/5591981517903?text=${encodeURIComponent("Olá, vim pelo site e queria agendar um horário no salão")}`;
@@ -82,8 +82,8 @@ const depoimentos = [
 ] as const;
 
 const galeria = [
-  { src: mechasLoiras, alt: "Mechas loiras em camadas, vista de costas", w: 1449, h: 2576 },
-  { src: adCor, alt: "Antes e depois de correção de cor com morena iluminada", w: 1277, h: 1232 },
+  { src: noivaVestidoBordado, alt: "Noiva com maquiagem suave, acessório floral no cabelo e vestido branco bordado", w: 1200, h: 1600 },
+  { src: maquiagemDelineado, alt: "Maquiagem com delineado esfumado e gloss rosado", w: 1200, h: 1600 },
   { src: noivaBuque, alt: "Noiva sorrindo com maquiagem profissional e buquê branco", w: 1072, h: 1424 },
   { src: ruivo, alt: "Cabelo ruivo acobreado com ondas, vista de costas", w: 1449, h: 2576 },
   { src: adAlisado, alt: "Antes e depois de alinhamento dos fios, liso com brilho", w: 1271, h: 1238 },
@@ -219,7 +219,6 @@ function Index() {
           <div className="absolute inset-0 bg-tinta/55" />
           <div className="relative mx-auto max-w-[900px] px-5 py-24 text-center">
             <div className="rise" style={{ animationDelay: "0.15s" }}>
-              <Eyebrow light>Casa Salão José Leal · Belém PA</Eyebrow>
               <Eyebrow light>Centro de Beleza Especializado</Eyebrow>
             </div>
             <h1 className="rise m-0 mb-4 font-serif text-[clamp(36px,7.5vw,68px)] font-normal leading-[1.05] tracking-[0.5px] text-claro" style={{ animationDelay: "0.32s" }}>
