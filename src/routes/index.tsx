@@ -206,12 +206,15 @@ function Index() {
           <video className="absolute inset-0 size-full object-cover object-[50%_65%] md:object-[50%_45%]" src={video} poster={videoPoster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="absolute inset-0 bg-tinta/55" />
           <div className="relative mx-auto max-w-[900px] px-5 py-24 text-center">
-            <div className="rise" style={{ animationDelay: "0.15s" }}><Eyebrow light>Casa Salão José Leal · Belém PA</Eyebrow></div>
+            <div className="rise" style={{ animationDelay: "0.15s" }}>
+              <Eyebrow light>Casa Salão José Leal · Belém PA</Eyebrow>
+              <Eyebrow light>Centro de Beleza Especializado</Eyebrow>
+            </div>
             <h1 className="rise m-0 mb-4 font-serif text-[clamp(36px,7.5vw,68px)] font-normal leading-[1.05] tracking-[0.5px] text-claro" style={{ animationDelay: "0.32s" }}>
               Mechas e correção de cor com quem entende de fio
             </h1>
             <p className="rise mx-auto max-w-[800px] text-[19px] leading-[1.55] tracking-[0.6px] text-claro" style={{ animationDelay: "0.47s" }}>
-              Um casal especializado em cabelo e maquiagem, com horário marcado só pra você.
+              Especializado em cabelo e maquiagem, com hora marcada.
             </p>
             <div className="rise mt-10 flex flex-col items-center justify-center gap-3 min-[600px]:flex-row min-[600px]:gap-[18px]" style={{ animationDelay: "0.62s" }}>
               <Btn ref={heroCtaRef} href={WHATS} className="w-full max-w-[320px] min-[600px]:w-[318px]">Agendar horário</Btn>
