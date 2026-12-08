@@ -7,7 +7,6 @@ const logo = "/images/logo-jose-leal.png";
 const video = "/images/salao-video-2.mp4";
 const videoPoster = "/images/salao-video-2-poster.jpg";
 const casal = "/images/espelhos-flores-salao.jpg";
-const kitHomeCare = "/images/kit-home-care.jpg";
 const mechasLoiras = "/images/mechas-loiras.jpg";
 const mechasIluminadas = "/images/mechas-iluminadas.jpg";
 const ruivo = "/images/ruivo-cobre.jpg";
@@ -93,6 +92,27 @@ const galeria = [
   { src: adEscova, alt: "Antes e depois de cronoterapia capilar com escova modelada", w: 1254, h: 1254 },
   { src: noivaVestido, alt: "Noiva de costas com véu e penteado preso", w: 1447, h: 2576 },
   { src: corteCurto, alt: "Corte curto repicado em tom castanho", w: 1449, h: 2576 },
+];
+
+const homeCarePhotos = [
+  {
+    src: "/images/shampoo-mascara-restore-pos-quimica.jpg",
+    alt: "Shampoo e máscara Restore Pós-Química da Leal Professional em embalagens brancas",
+    width: 1170,
+    height: 1280,
+  },
+  {
+    src: "/images/shampoo-mascara-hair-cycle-stop-metal.jpg",
+    alt: "Shampoo e máscara Hair Cycle Stop Metal da Leal Professional em embalagens pretas",
+    width: 1170,
+    height: 1280,
+  },
+  {
+    src: "/images/crystal-oil-reparador-de-pontas.jpg",
+    alt: "Crystal Oil, reparador de pontas da Leal Professional, em frasco com laço preto",
+    width: 960,
+    height: 1280,
+  },
 ];
 
 const passos = [
@@ -297,14 +317,16 @@ function Index() {
 
         {/* HOME CARE */}
         <section id="home-care" className="py-16 md:py-28">
-          <div className={`${wrap} grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16`}>
-            <img src={kitHomeCare} alt="Kit de produtos profissionais Leal Professional para cuidado em casa" width={1170} height={1280} loading="lazy" className="w-full max-w-[460px] justify-self-center md:justify-self-end" />
-            <div>
-              <Eyebrow>Leve pra casa</Eyebrow>
-              <h2 className={`${h2} text-cacau`}>Conheça nossos produtos profissionais Home Care</h2>
-              <p className="mt-6 text-[16px] leading-[1.6]">Cuide dos seus fios em casa com shampoo, máscara e o finalizador Crystal Oil da Leal Professional.</p>
-              <div className="mt-8"><Btn href={WHATS_PRODUTOS} variant="tinta">Quero saber mais</Btn></div>
+          <div className={`${wrap} text-center`}>
+            <Eyebrow>Leve pra casa</Eyebrow>
+            <h2 className={`${h2} text-cacau`}>Conheça nossos produtos profissionais Home Care</h2>
+            <p className="mt-6 text-[16px] leading-[1.6]">Cuide dos seus fios em casa com shampoo, máscara e o finalizador Crystal Oil da Leal Professional.</p>
+            <div className="mx-auto mt-8 grid max-w-[960px] grid-cols-3 gap-2 sm:gap-6">
+              {homeCarePhotos.map(({ src, alt, width, height }) => (
+                <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" className="aspect-[3/4] w-full bg-white object-contain object-bottom" />
+              ))}
             </div>
+            <div className="mt-8"><Btn href={WHATS_PRODUTOS} variant="tinta">Quero saber mais</Btn></div>
           </div>
         </section>
 
